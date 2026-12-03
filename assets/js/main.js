@@ -63,7 +63,7 @@
     }, 3500);
   }
 
-  // 3. Scroll-Reveal Animations
+  // 3. Scroll-Reveal Animations (Deliberate Scroll-Triggered Reveal)
   const reveals = document.querySelectorAll(".reveal");
   if (reveals.length > 0) {
     const revealVisible = () => {
@@ -71,7 +71,7 @@
       reveals.forEach((el) => {
         if (el.classList.contains("is-visible")) return;
         const rect = el.getBoundingClientRect();
-        if (rect.top <= vh * 0.96) {
+        if (rect.top <= vh * 0.88 && rect.bottom >= 0) {
           el.classList.add("is-visible");
         }
       });
@@ -87,12 +87,12 @@
             }
           });
         },
-        { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
+        { threshold: 0.16, rootMargin: "0px 0px -10% 0px" }
       );
       reveals.forEach((el) => observer.observe(el));
       window.addEventListener("scroll", revealVisible, { passive: true });
       window.addEventListener("hashchange", revealVisible);
-      revealVisible();
+      setTimeout(revealVisible, 120);
     } else {
       reveals.forEach((el) => el.classList.add("is-visible"));
     }
